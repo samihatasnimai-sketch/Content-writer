@@ -1,0 +1,621 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-tertiary-fixed": "#131b2e", "surface-container": "#e5eeff", "primary-fixed-dim": "#4edea3", "on-primary-container": "#00422b", "on-secondary-fixed-variant": "#003ea8", "primary-container": "#10b981", "on-secondary-container": "#fefcff", "on-surface": "#0b1c30", "outline": "#6c7a71", "inverse-primary": "#4edea3", "on-tertiary-container": "#31394d", "on-error-container": "#93000a", "on-tertiary-fixed-variant": "#3f465c", "inverse-on-surface": "#eaf1ff", "on-tertiary": "#ffffff", "secondary-fixed": "#dbe1ff", "on-surface-variant": "#3c4a42", "outline-variant": "#bbcabf", "tertiary-fixed-dim": "#bec6e0", "secondary-fixed-dim": "#b4c5ff", "error": "#ba1a1a", "on-primary": "#ffffff", "background": "#f8f9ff", "tertiary": "#565e74", "on-error": "#ffffff", "surface-variant": "#d3e4fe", "on-secondary": "#ffffff", "surface": "#f8f9ff", "surface-container-highest": "#d3e4fe", "primary-fixed": "#6ffbbe", "primary": "#006c49", "surface-tint": "#006c49", "tertiary-fixed": "#dae2fd", "inverse-surface": "#213145", "secondary-container": "#316bf3", "on-primary-fixed": "#002113", "secondary": "#0051d5", "on-primary-fixed-variant": "#005236", "surface-container-high": "#dce9ff", "surface-container-low": "#eff4ff", "surface-dim": "#cbdbf5", "on-background": "#0b1c30", "on-secondary-fixed": "#00174b", "tertiary-container": "#9ba2bb", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "surface-bright": "#f8f9ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin": "1.25rem", "space-xs": "0.25rem", "gutter-mobile": "0.75rem", "gutter": "1rem", "space-md": "1rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "headline-sm": ["Plus Jakarta Sans"], "metric-num": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "display-lg-mobile": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "label-sm": ["Plus Jakarta Sans"], "body-md": ["Inter"] }, fontSize: { "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "metric-num": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "headline-lg": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "display-lg-mobile": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;font-family:'Inter',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>body, h1, h2, h3, h4, h5, h6, button, input, select, textarea, .font-headline-sm, .font-headline-md, .font-headline-lg, .font-display-lg, .font-display-lg-mobile, .font-body-sm, .font-body-md, .font-body-lg, .font-label-sm, .font-label-md, .font-metric-num { font-family: 'Hind Siliguri', sans-serif !important; }</style></head><body class="bg-surface text-on-surface antialiased"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="WordCraft Writer Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBI2xPSd__8LdBZRtTkyjbQlmCzqmWGRBeavmoainIXd7M9HJ8CU4kHt8DuLGidxc8gN12vZuv6qqcbJQxtd-HNzH9iltL6YjgwLjrvgCDATOFY8Z3OcTx7p9hgE9xDJFZQLjiXshIQLVIMkCYza23Ma8dNdpYURDeHjJwe_od_dwQWsQulOiJMpZVZPvZBWW0Q3VUnp2Q90gpfDnvTbxQ2mZquw34WhxSIPR8P7kU"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-tight">WordCraft</span><span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary-container inline-block animate-pulse"></span>Portfolio Samples</span></div></div><div class="flex items-center gap-space-sm"><a aria-label="Call Directly" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface-container-high text-secondary hover:bg-secondary hover:text-on-secondary transition-colors" href="tel:+8801700000000"><span class="material-symbols-outlined text-[20px]">call</span></a><div class="relative flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-container/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFE-Qeu-oHzqUlfNkXmbD2p0FTWTYy2Q1G4dJT8zWKA3JL8m1tu4a8IwfC0rDkvt9umyrWJwdKbO3gOvQqPQk8KIeFnIGfpBf6pFA_xWGURI_C9vol582Rt10mfVRgozczkiWVp4naqJ3S6qTDgcYfTQmTx8Krl40sVn_y5XqCGDV5duuDKZYVjjmXXaDrPVoD1F3YMSjiRJ2P9D6g5ePEynprgmQj_sbdQr3tsQ"><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-primary-container ring-2 ring-surface"></span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-36 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Intro & Live Proof Header Banner -->
+<section class="px-margin pt-space-md pb-space-xs">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-primary-container/15 text-on-primary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-ping"></span>
+<span>লাইভ পোর্টফোলিও ও প্রুফ</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary">আপডেট: মে ২০২৪</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+      বাস্তব ফলাফল ও কনটেন্ট শোকেস
+    </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+      শুধুমাত্র মিষ্টি শব্দ নয়, ব্যবসায়িক গ্রোথ এবং গুগল টপ র‍্যাঙ্কিং নিশ্চিত করা লেখার প্রমাণসমূহ।
+    </p>
+</section>
+<!-- Category Filter Pills (Scrollable Horizontal Stack) -->
+<section class="w-full overflow-x-auto no-scrollbar py-space-sm px-margin">
+<div class="flex items-center gap-space-xs min-w-max" id="categoryFilterContainer">
+<button class="filter-btn active-filter px-4 py-2 rounded-full font-label-md text-label-md bg-inverse-surface text-inverse-on-surface shadow-sm transition-all duration-200 flex items-center gap-1.5" onclick="filterSamples('all', this)">
+<span class="material-symbols-outlined text-[16px]">apps</span>
+<span>সব স্যাম্পল</span>
+</button>
+<button class="filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 flex items-center gap-1.5" onclick="filterSamples('seo', this)">
+<span class="material-symbols-outlined text-[16px]">travel_explore</span>
+<span>SEO ব্লগ</span>
+</button>
+<button class="filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 flex items-center gap-1.5" onclick="filterSamples('webcopy', this)">
+<span class="material-symbols-outlined text-[16px]">web</span>
+<span>ওয়েবসাইট কপি</span>
+</button>
+<button class="filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 flex items-center gap-1.5" onclick="filterSamples('social', this)">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>সোশ্যাল মিডিয়া</span>
+</button>
+<button class="filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 flex items-center gap-1.5" onclick="filterSamples('casestudy', this)">
+<span class="material-symbols-outlined text-[16px]">insights</span>
+<span>কেস স্টাডি</span>
+</button>
+</div>
+</section>
+<!-- Proven Results Metric Highlight Dossier (Bento Row) -->
+<section class="px-margin my-space-sm">
+<div class="bg-gradient-to-br from-inverse-surface to-on-surface rounded-2xl p-space-md text-inverse-on-surface shadow-xl relative overflow-hidden">
+<!-- Decorative Backdrop Geometry -->
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-primary-container/10 pointer-events-none"></div>
+<div class="absolute right-12 top-4 w-16 h-16 rounded-full bg-secondary-container/15 pointer-events-none"></div>
+<div class="flex items-center justify-between pb-space-sm mb-space-sm border-b border-outline/20">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed-dim block">র‍্যাঙ্কিং ও ROI মেট্রিক্স</span>
+<span class="font-headline-sm text-headline-sm text-on-tertiary">প্রমাণিত ব্যবসায়িক সাফল্য</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-md bg-surface-container-lowest/10 text-on-tertiary font-label-sm text-label-sm backdrop-blur-sm">Q1 Data</span>
+</div>
+<!-- Live Metric Grid -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-lowest/5 backdrop-blur-md rounded-xl p-space-sm border border-outline/10">
+<div class="flex items-center gap-1 text-primary-fixed-dim mb-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-tight">গুগল ১ম পেজ</span>
+</div>
+<div class="font-metric-num text-metric-num text-inverse-on-surface tracking-tight">#৩</div>
+<p class="font-body-sm text-body-sm text-tertiary-fixed mt-1 line-clamp-2">
+            কিওয়ার্ড: "Best SaaS Marketing Strategies"
+          </p>
+</div>
+<div class="bg-surface-container-lowest/5 backdrop-blur-md rounded-xl p-space-sm border border-outline/10">
+<div class="flex items-center gap-1 text-secondary-fixed-dim mb-1">
+<span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-tight">অর্গানিক বৃদ্ধি</span>
+</div>
+<div class="font-metric-num text-metric-num text-inverse-on-surface tracking-tight">+৩৪০%</div>
+<p class="font-body-sm text-body-sm text-tertiary-fixed mt-1 line-clamp-2">
+            মাত্র ৩ মাসে মোট ভিজিটর ও সার্চ ভিজিবিলিটি
+          </p>
+</div>
+</div>
+<!-- Organic Graph Micro-Sparkline Banner -->
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-body-sm text-tertiary-fixed">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+          অ্যালগরিদম আপডেট সেফ কনটেন্ট আর্কিটেকচার
+        </span>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim flex items-center">
+          ১০০% অরিজিনাল <span class="material-symbols-outlined text-[14px] ml-0.5">check</span>
+</span>
+</div>
+</div>
+</section>
+<!-- Portfolio Sample Cards Stream -->
+<section class="px-margin flex flex-col gap-space-md my-space-sm" id="portfolioList">
+<!-- Item 1: FinTech Startup Web Copy -->
+<article class="sample-item bg-surface-container-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/30 flex flex-col" data-category="webcopy">
+<div class="relative w-full h-40 rounded-xl overflow-hidden mb-space-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Editorial close up preview of a high conversion modern FinTech SaaS banking mobile app UI and clean landing page headline typography with emerald accents and crisp corporate data visual aesthetics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUIrwDGcGjsjIjjkBh08rs6fOiAuA1RfZXUNEEqES7ocZtZ0Bc8pENlRymtwjXH_lMSg2ItFxTq-7dZsxUGvoBlhFvRai1Qe3p4OtMejEeDuZJV73Q08Ruhi6TBLJGqNF2VRe6jFrqGIKvGFMl0uVls8YnPwqhInzH9aTahydMfEk5T-HNnKTLkGtAOMQ0t3-kj_QXpAI9vf8gNEIpr94oDucb3u1IP_1a--NtKQ">
+<div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-inverse-surface/85 backdrop-blur-md text-inverse-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed">account_balance</span>
+<span>ফিনটেক ও ব্যাংকিং</span>
+</div>
+<div class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold shadow-sm">
+          +১১২% লিফট
+        </div>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">ওয়েবসাইট কপি ও ভ্যালু প্রপোজিশন</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ইউএস বেসড ক্লায়েন্ট</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight mb-2">
+        FinTech Startup Homepage Copy
+      </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-sm">
+        জটিল ফাইন্যান্সিয়াল টেকনোলজিকে ব্যবহারকারীর কাছে সহজ, বিশ্বাসযোগ্য ও আকর্ষণীয় ভাষায় উপস্থাপন। নতুন হিরো কপি ও কল-টু-অ্যাকশন রিরাইট।
+      </p>
+<!-- Key Result Pill -->
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">conversion_path</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface">কনভার্সন রেট বৃদ্ধি:</span>
+</div>
+<div class="flex items-center gap-1 font-label-md text-label-md text-primary font-bold">
+<span>২.৪%</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+<span class="text-primary-container bg-on-primary-container px-1.5 py-0.5 rounded">৫.১%</span>
+</div>
+</div>
+<!-- Action Buttons Row -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs border-t border-surface-container">
+<button class="w-full py-2.5 px-space-sm rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-secondary font-headline-sm text-label-md flex items-center justify-center gap-1.5 transition-colors" onclick="openModal('fintech-preview')">
+<span class="material-symbols-outlined text-[18px]">preview</span>
+<span>লাইভ প্রিভিউ দেখুন</span>
+</button>
+<button class="w-full py-2.5 px-space-sm rounded-xl bg-inverse-surface text-inverse-on-surface font-headline-sm text-label-md flex items-center justify-center gap-1.5 shadow-sm hover:opacity-90 transition-opacity" onclick="toggleArticle('fintech-excerpt')">
+<span class="material-symbols-outlined text-[18px]">article</span>
+<span>ফুল কপি পড়ুন</span>
+</button>
+</div>
+<!-- Expandable Article Snippet -->
+<div class="hidden mt-space-sm pt-space-sm border-t border-surface-container-high text-body-sm text-on-surface bg-surface-container-low p-3.5 rounded-xl" id="fintech-excerpt">
+<p class="font-bold text-on-surface mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary-container">format_quote</span>
+          হিরো সেকশন কপি এক্সসার্প্ট:
+        </p>
+<p class="italic text-on-surface-variant font-body-sm leading-relaxed">
+          "Simplify cross-border commerce without hidden forex fees. Empowering over 10,000 global merchants with automated, bank-grade financial reconciliation in seconds."
+        </p>
+<div class="mt-2 text-right">
+<span class="text-[11px] font-label-sm text-secondary uppercase font-bold tracking-wider">ইনসাইট: ক্লাউড পেমেন্ট ফানেল অপ্টিমাইজড</span>
+</div>
+</div>
+</article>
+<!-- Item 2: Health & Wellness SEO Long-Form -->
+<article class="sample-item bg-surface-container-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/30 flex flex-col" data-category="seo">
+<div class="relative w-full h-40 rounded-xl overflow-hidden mb-space-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Editorial magazine style flatlay photo of wellness herbal tea natural organic lifestyle medicine notebooks, warm daylight, minimalist clean healthcare typography aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC19znqEdj6XpGUeraif5nRxcIM4yr-SkEdTLB7HA4UtzHP_gvEp_cBrAGBNGwgvoI3a0tBPPdxinOmUDsWvcgSQIvxAhVtVWOWkk5HW5LMaiEMQMMsvi60SpLjZiFAQC5Zx8jK3XFks1T94ETIYjog1eG6U6cNGJo89OaYaCM1fGzdY87XHK03c5MtUkH968Xdgy5XV_44GL7WcGujur2y88UqcINF7WMAeMMR8Q">
+<div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-inverse-surface/85 backdrop-blur-md text-inverse-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed">spa</span>
+<span>হেলথকেয়ার ও ওয়েলনেস</span>
+</div>
+<div class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold shadow-sm">
+          ২৫০০ শব্দ
+        </div>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">SEO এভারগ্রিন গাইড</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">পাবলিশড ইন হেলথ ব্লগ</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight mb-2">
+        Health &amp; Wellness SEO Long-form Guide
+      </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-sm">
+        ইনটেন্ড-ড্রাইভেন কিওয়ার্ড রিসার্চ এবং গভীর মেডিকেল রেফারেন্স সহ ফুল স্ট্রাকচার্ড পিলার কনটেন্ট। গুগল হেল্পফুল কনটেন্ট নির্দেশিকা মান্য করে রচিত।
+      </p>
+<!-- Key Result Pill -->
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">search_check</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface">কিওয়ার্ড র‍্যাঙ্কিং রেজাল্ট:</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-bold bg-primary-container/20 text-on-primary-container px-2.5 py-1 rounded-lg">
+          ৪টি কিওয়ার্ডে টপ ৫-এ অবস্থান
+        </span>
+</div>
+<!-- Action Buttons Row -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs border-t border-surface-container">
+<button class="w-full py-2.5 px-space-sm rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-secondary font-headline-sm text-label-md flex items-center justify-center gap-1.5 transition-colors" onclick="openModal('health-serp')">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+<span>SERP প্রুফ দেখুন</span>
+</button>
+<button class="w-full py-2.5 px-space-sm rounded-xl bg-inverse-surface text-inverse-on-surface font-headline-sm text-label-md flex items-center justify-center gap-1.5 shadow-sm hover:opacity-90 transition-opacity" onclick="toggleArticle('health-excerpt')">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>আউটলাইন পড়ুন</span>
+</button>
+</div>
+<!-- Expandable Article Outline Snippet -->
+<div class="hidden mt-space-sm pt-space-sm border-t border-surface-container-high text-body-sm text-on-surface bg-surface-container-low p-3.5 rounded-xl" id="health-excerpt">
+<p class="font-bold text-on-surface mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">list_alt</span>
+          কনটেন্ট আর্কিটেকচার স্ট্রাকচার:
+        </p>
+<ul class="list-disc list-inside space-y-1 text-on-surface-variant font-body-sm">
+<li>মেটাবলিজম ও ডায়েট মিথ: সাইন্টিফিক ফ্যাক্ট-চেক</li>
+<li>হরমোনাল ব্যালেন্সের জন্য শীর্ষ ৫টি ন্যাচারাল কম্পোনেন্ট</li>
+<li>ইন্টারেক্টিভ ক্যালোরি ক্যালকুলেটর প্রম্পট এবং অ্যাকশনেবল রুটিন</li>
+</ul>
+</div>
+</article>
+<!-- Item 3: B2B SaaS LinkedIn Campaign -->
+<article class="sample-item bg-surface-container-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/30 flex flex-col" data-category="social">
+<div class="relative w-full h-40 rounded-xl overflow-hidden mb-space-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Modern professional executive workspace with laptop displaying LinkedIn analytics graphs, smartphone with social notifications, clean minimalist Scandinavian office aesthetic in daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwZGnMm4v9vpFwgs9QDAIbNcY3HO2JhYZ2HhIQJWOvFzn8Up-mDHrxD_FYTjF-GquYbpJPbMXsNrMdkbjKwLaBXLNQZxJSsvnCbIO7qXAjOfo4puthENoOpY9Ea09-sKh5le7aeVb88fwMLows_NY1apjHSCWdQPupVOYWvEznbhc8b0OhuKMhgnZQGa1XRmOM2-sCSWQ4f06c3uTX9MGIHgakIXLOipA65PL0CA">
+<div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-inverse-surface/85 backdrop-blur-md text-inverse-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed">terminal</span>
+<span>সফটওয়্যার / B2B SaaS</span>
+</div>
+<div class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold shadow-sm">
+          ৩০ দিনের সিরিজ
+        </div>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">সোশ্যাল মিডিয়া স্ট্র্যাটেজি</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">ফাউন্ডার ব্র্যান্ডিং</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight mb-2">
+        B2B SaaS 30-Day LinkedIn Authority Campaign
+      </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-sm">
+        কোম্পানি ফাউন্ডারের পার্সোনাল ব্র্যান্ডিং ও থট লিডারশিপ পোস্ট সিরিজ। হাই-হুক স্টোরিটেলিং এবং ফ্রেমওয়ার্ক ব্রেকডাউন।
+      </p>
+<!-- Key Result Pill -->
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">trending_up</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface">ফলাফল:</span>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-on-surface font-bold block">১২০k+ ইমপ্রেশন</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">৪৫+ কোয়ালিফাইড ইনবাউন্ড লিড</span>
+</div>
+</div>
+<!-- Action Buttons Row -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs border-t border-surface-container">
+<button class="w-full py-2.5 px-space-sm rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-secondary font-headline-sm text-label-md flex items-center justify-center gap-1.5 transition-colors" onclick="openModal('linkedin-post')">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span>পোস্ট স্যাম্পল</span>
+</button>
+<button class="w-full py-2.5 px-space-sm rounded-xl bg-inverse-surface text-inverse-on-surface font-headline-sm text-label-md flex items-center justify-center gap-1.5 shadow-sm hover:opacity-90 transition-opacity" onclick="toggleArticle('linkedin-breakdown')">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+<span>হুক ফ্রেমওয়ার্ক</span>
+</button>
+</div>
+<!-- Expandable Breakdown Snippet -->
+<div class="hidden mt-space-sm pt-space-sm border-t border-surface-container-high text-body-sm text-on-surface bg-surface-container-low p-3.5 rounded-xl" id="linkedin-breakdown">
+<p class="font-bold text-on-surface mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">psychology_alt</span>
+          সর্বোচ্চ পারফর্ম করা পোস্ট হুক:
+        </p>
+<p class="italic text-on-surface-variant font-body-sm leading-relaxed">
+          "Most B2B founders spend $10k on ads before getting their messaging right. Here is the exact 4-step framework we used to scale ARR to $50k organically:"
+        </p>
+</div>
+</article>
+<!-- Item 4: E-commerce Brand Storytelling & Descriptions -->
+<article class="sample-item bg-surface-container-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/30 flex flex-col" data-category="casestudy">
+<div class="relative w-full h-40 rounded-xl overflow-hidden mb-space-sm bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Luxury sustainable artisan leather goods packaging product photography studio lighting editorial warm beige tones high-end craftsmanship lifestyle brand aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxLbUfjNrWDefsQJgrl1IuhrIJst6zLkXDx0FL7AFJifZRQe8I0U-LXqfR0-rl0l4UiMNf_xkpRbl2VeojVTps2yfIXgKM97bNaul3ihtHHH6EUaqI0Jk80DFPlocoRxCx1F6BDVyZioBXyKYlFJ_yZ9KHESPe67J3vlFcMgSYCK_5z6jGiBlsDH_Wm-46m0WGgKoP4ks6PAHbHcLCSZt2Wl6YzKH6NhyzxeYQbQ">
+<div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-inverse-surface/85 backdrop-blur-md text-inverse-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary-fixed">shopping_bag</span>
+<span>ই-কমার্স ও রিটেইল</span>
+</div>
+<div class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-bold shadow-sm">
+          ব্র্যান্ড স্টোরি
+        </div>
+</div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">ব্র্যান্ড স্টোরিটেলিং ও প্রোডাক্ট কপি</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">D2C লাক্সারি ব্র্যান্ড</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight mb-2">
+        E-commerce Brand Storytelling &amp; Descriptions
+      </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-sm">
+        হস্তনির্মিত চামড়াজাত পণ্যের ব্র্যান্ড ভয়েস গঠন এবং ৪০+ প্রোডাক্ট ডেসক্রিপশন যাতে রয়েছে সেন্সরি ওয়ার্ডপ্লে ও আর্ট অফ পার্সুয়েশন।
+      </p>
+<!-- Key Result Pill -->
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">add_shopping_cart</span>
+<span class="font-body-sm text-body-sm font-medium text-on-surface">কার্ট অ্যাড রেট:</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-bold bg-primary-container/20 text-on-primary-container px-2.5 py-1 rounded-lg">
+          +২৮% সেলস ভ্যালু বৃদ্ধি
+        </span>
+</div>
+<!-- Action Buttons Row -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs border-t border-surface-container">
+<button class="w-full py-2.5 px-space-sm rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-secondary font-headline-sm text-label-md flex items-center justify-center gap-1.5 transition-colors" onclick="openModal('ecom-preview')">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+<span>স্টোরি স্যাম্পল</span>
+</button>
+<button class="w-full py-2.5 px-space-sm rounded-xl bg-inverse-surface text-inverse-on-surface font-headline-sm text-label-md flex items-center justify-center gap-1.5 shadow-sm hover:opacity-90 transition-opacity" onclick="toggleArticle('ecom-excerpt')">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>ডেসক্রিপশন কপি</span>
+</button>
+</div>
+<!-- Expandable Snippet -->
+<div class="hidden mt-space-sm pt-space-sm border-t border-surface-container-high text-body-sm text-on-surface bg-surface-container-low p-3.5 rounded-xl" id="ecom-excerpt">
+<p class="font-bold text-on-surface mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">local_mall</span>
+          প্রোডাক্ট ডেসক্রিপশন এক্সসার্প্ট:
+        </p>
+<p class="italic text-on-surface-variant font-body-sm leading-relaxed">
+          "Hand-stitched from full-grain vegetable-tanned leather, this travel tote ages with character—telling your journey with every patina developed over decades."
+        </p>
+</div>
+</article>
+</section>
+<!-- Client Feedback Snapshot Carousel/Cards -->
+<section class="px-margin my-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-primary-container"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">ক্লায়েন্ট ফিডব্যাক ও রিভিউ</h3>
+</div>
+<div class="flex items-center gap-0.5 text-primary-container font-headline-sm text-label-md font-bold">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>৫.০ / ৫.০</span>
+</div>
+</div>
+<!-- Review Cards Horizontal Scroll -->
+<div class="flex gap-space-sm overflow-x-auto no-scrollbar pb-1">
+<!-- Review 1 -->
+<div class="min-w-[280px] max-w-[280px] bg-surface-container-lowest p-space-md rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-sm bg-primary-container/15 text-on-primary-container font-bold">ভেরিফায়েড প্রোজেক্ট</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic mb-3 line-clamp-4">
+            "আমাদের ফিনটেক ল্যান্ডিং পেজের কনভার্সন রেট ডাবল হয়েছে ওনার কপির পর। ডেডলাইনের ৩ দিন আগেই ড্রাফট সাবমিট করেছিলেন। অসাম সার্ভিস!"
+          </p>
+</div>
+<div class="flex items-center gap-2.5 pt-2 border-t border-surface-container">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary font-bold text-xs flex items-center justify-center">
+            TR
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">তানভীর রহমান</span>
+<span class="font-body-sm text-body-sm text-tertiary truncate">মার্কেটিং হেড, PayCraft Ltd.</span>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="min-w-[280px] max-w-[280px] bg-surface-container-lowest p-space-md rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-sm bg-primary-container/15 text-on-primary-container font-bold">ভেরিফায়েড ক্লায়েন্ট</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic mb-3 line-clamp-4">
+            "আমাদের হেলথ আর্টিকেলে দেওয়া প্রতিটি কিওয়ার্ড র‍্যাঙ্ক করেছে। লেখার গভীরতা ও মেডিকেল রিসার্চ সত্যিই চোখে পড়ার মতো ছিল।"
+          </p>
+</div>
+<div class="flex items-center gap-2.5 pt-2 border-t border-surface-container">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary font-bold text-xs flex items-center justify-center">
+            SS
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">ডা. সাদিয়া সুলতানা</span>
+<span class="font-body-sm text-body-sm text-tertiary truncate">ফাউন্ডার, সুস্থতা ডট কম</span>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="min-w-[280px] max-w-[280px] bg-surface-container-lowest p-space-md rounded-2xl shadow-sm border border-outline-variant/30 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="px-2 py-0.5 rounded text-[10px] font-label-sm bg-primary-container/15 text-on-primary-container font-bold">ভেরিফায়েড লিড</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic mb-3 line-clamp-4">
+            "LinkedIn ক্যাম্পেইন থেকে মাত্র ১ মাসে আমাদের ইনবক্সে ৪৫টিরও বেশি রিয়েল B2B কোয়ারি এসেছে। উনি অডিয়েন্স সাইকোলজি বোঝেন।"
+          </p>
+</div>
+<div class="flex items-center gap-2.5 pt-2 border-t border-surface-container">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container font-bold text-xs flex items-center justify-center">
+            KM
+          </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">কায়সার মাহমুদ</span>
+<span class="font-body-sm text-body-sm text-tertiary truncate">CEO, AppScale B2B</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick CTA Box: Custom Industry Sample Request -->
+<section class="px-margin mt-space-sm mb-space-lg">
+<div class="bg-surface-container-low rounded-2xl p-space-md border border-outline-variant/40 flex flex-col gap-space-sm relative overflow-hidden">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[24px]">contact_support</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">
+            আপনার নির্দিষ্ট ইন্ডাস্ট্রির স্যাম্পল দরকার?
+          </h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+            রিয়েল এস্টেট, এডুটেক কিংবা ফ্যাশন—আপনার নিশের প্রাসঙ্গিক ডেমো ড্রাফট সরাসরি দেখে নিন।
+          </p>
+</div>
+</div>
+<a class="w-full h-12 rounded-xl bg-primary-container hover:opacity-95 text-on-primary font-headline-sm text-label-md flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-98" href="https://wa.me/?text=Hello!%20I%20would%20like%20to%20see%20relevant%20writing%20samples%20for%20my%20industry." target="_blank">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span>অনুরূপ স্যাম্পল দেখতে WhatsApp-এ নক করুন</span>
+</a>
+<div class="flex items-center justify-center gap-2 text-center text-tertiary font-body-sm text-body-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>সাধারণত ৫-১০ মিনিটের মধ্যে তাৎক্ষণিক রিপ্লাই দেওয়া হয়</span>
+</div>
+</div>
+</section>
+<!-- Interactive Quick Preview Modal Overlay (Dynamic Component) -->
+<div class="fixed inset-0 z-50 bg-on-surface/60 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4" id="sampleModal">
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-t-3xl sm:rounded-2xl p-space-md shadow-2xl max-h-[85vh] flex flex-col animate-in fade-in slide-in-from-bottom-5 duration-200">
+<div class="flex items-center justify-between pb-3 border-b border-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[22px] text-primary" id="modalIcon">preview</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="modalTitle">স্যাম্পল লাইভ প্রিভিউ</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center hover:bg-surface-container-highest" onclick="closeModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="overflow-y-auto py-4 flex flex-col gap-3 font-body-md text-on-surface-variant" id="modalBody">
+<!-- Content will be injected dynamically via JS -->
+</div>
+<div class="pt-3 border-t border-surface-container flex items-center justify-end gap-2">
+<button class="px-4 py-2 rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md" onclick="closeModal()">বন্ধ করুন</button>
+<a class="px-4 py-2 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-1.5" href="https://wa.me/" target="_blank">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+<span>এই বিষয়ে কথা বলুন</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Client-side Interactive Filter & Drawer Scripts -->
+<script>
+  // Filter Functionality
+  function filterSamples(category, btnElement) {
+    // Reset active styles
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => {
+      btn.className = 'filter-btn px-4 py-2 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 flex items-center gap-1.5';
+    });
+
+    // Set active style for clicked button
+    btnElement.className = 'filter-btn active-filter px-4 py-2 rounded-full font-label-md text-label-md bg-inverse-surface text-inverse-on-surface shadow-sm transition-all duration-200 flex items-center gap-1.5';
+
+    // Filter Cards
+    const cards = document.querySelectorAll('.sample-item');
+    cards.forEach(card => {
+      if (category === 'all' || card.getAttribute('data-category') === category) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Toggle In-Card Article Excerpts
+  function toggleArticle(elementId) {
+    const el = document.getElementById(elementId);
+    if (el) {
+      el.classList.toggle('hidden');
+    }
+  }
+
+  // Interactive Live Preview Modal Content Injection
+  const modalContentData = {
+    'fintech-preview': {
+      title: 'FinTech Landing Page Preview',
+      icon: 'credit_card',
+      body: `
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/30">
+          <span class="text-xs uppercase font-bold text-primary tracking-wider">Live Conversion Blueprint</span>
+          <h4 class="font-headline-md text-on-surface mt-1 font-bold">"Zero Hidden Exchange Fees. Total Control."</h4>
+          <p class="font-body-md text-on-surface-variant mt-2 leading-relaxed">
+            Standard banks charge up to 4.2% on international remittances without telling you upfront. We re-engineered cross-border payouts with guaranteed real-time mid-market rates and zero subscription tiers.
+          </p>
+          <div class="mt-4 flex gap-2">
+            <span class="px-2.5 py-1 rounded bg-primary-container/20 text-on-primary-container font-label-sm text-label-sm font-bold">CTA: Open Free Multi-Currency Account</span>
+          </div>
+        </div>
+        <p class="font-body-sm text-on-surface-variant">ফলাফল: ট্রাফিক বাউন্স রেট ৫৪% থেকে কমে ২৮% এ নেমেছে এবং অ্যাক্টিভ সাইন-আপ বৃদ্ধি পেয়েছে ১১২%।</p>
+      `
+    },
+    'health-serp': {
+      title: 'Health SEO SERP Position Proof',
+      icon: 'search_check',
+      body: `
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col gap-2">
+          <span class="text-xs uppercase font-bold text-secondary tracking-wider">Google Search Console Verified</span>
+          <div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest">
+            <span class="font-body-sm text-on-surface font-medium">1. "herbal metabolism booster scientific guide"</span>
+            <span class="font-bold text-primary-container bg-on-primary-container px-2 py-0.5 rounded text-xs">#2 Position</span>
+          </div>
+          <div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest">
+            <span class="font-body-sm text-on-surface font-medium">2. "hormonal balance natural meal schedule"</span>
+            <span class="font-bold text-primary-container bg-on-primary-container px-2 py-0.5 rounded text-xs">#3 Position</span>
+          </div>
+          <div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest">
+            <span class="font-body-sm text-on-surface font-medium">3. "ayurvedic stress adaptogens breakdown"</span>
+            <span class="font-bold text-primary-container bg-on-primary-container px-2 py-0.5 rounded text-xs">#4 Position</span>
+          </div>
+        </div>
+        <p class="font-body-sm text-on-surface-variant">সম্পূর্ণ কনটেন্টটি E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) নীতি পুরোপুরি মেনে লেখা হয়েছে।</p>
+      `
+    },
+    'linkedin-post': {
+      title: 'LinkedIn Viral Post Sample',
+      icon: 'campaign',
+      body: `
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/30">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary font-bold text-xs flex items-center justify-center">FD</div>
+            <div>
+              <p class="font-label-md text-on-surface font-bold">Founder / SaaS Architect</p>
+              <p class="text-[10px] text-tertiary">30-Day Thought Leadership Series</p>
+            </div>
+          </div>
+          <p class="font-body-sm text-on-surface-variant leading-relaxed">
+            "I watched 12 SaaS startups fail in 2023. Not because their code was bad. But because their copy sounded like an encyclopedia.<br><br>
+            If your target customer cannot explain what your tool solves in under 5 seconds, your churn is already starting on the landing page."
+          </p>
+          <div class="mt-3 flex items-center gap-3 text-xs text-tertiary">
+            <span>👍 840+ Reactions</span>
+            <span>💬 112 Comments</span>
+            <span>🔁 68 Reposts</span>
+          </div>
+        </div>
+      `
+    },
+    'ecom-preview': {
+      title: 'E-commerce Brand Story',
+      icon: 'auto_stories',
+      body: `
+        <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/30">
+          <span class="text-xs uppercase font-bold text-primary tracking-wider">Heritage Leather Co. Brand Dossier</span>
+          <p class="font-body-md text-on-surface-variant mt-2 italic leading-relaxed">
+            "We do not make luggage to sit in pristine closets. We build rugged leather goods engineered to withstand monsoon rains, airport tarmac grit, and thirty years of unexpected train connections. Born in Dhaka, celebrated globally."
+          </p>
+          <div class="mt-3 p-2 bg-surface-container-lowest rounded-lg">
+            <p class="font-label-sm text-label-sm text-on-surface font-bold">ইমপ্যাক্ট:</p>
+            <p class="font-body-sm text-on-surface-variant">এভারেজ অর্ডার ভ্যালু (AOV) $৪৫ থেকে বৃদ্ধি পেয়ে $৫৮ তে পৌঁছেছে।</p>
+          </div>
+        </div>
+      `
+    }
+  };
+
+  function openModal(sampleKey) {
+    const modal = document.getElementById('sampleModal');
+    const titleEl = document.getElementById('modalTitle');
+    const iconEl = document.getElementById('modalIcon');
+    const bodyEl = document.getElementById('modalBody');
+
+    const data = modalContentData[sampleKey];
+    if (data && modal) {
+      titleEl.innerText = data.title;
+      iconEl.innerText = data.icon;
+      bodyEl.innerHTML = data.body;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('sampleModal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  // Close modal when tapping on backdrop
+  document.getElementById('sampleModal')?.addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeModal();
+    }
+  });
+</script></main><aside class="fixed bottom-20 inset-x-0 z-40 px-gutter pointer-events-none"><div class="max-w-md mx-auto flex items-center gap-space-sm pointer-events-auto"><a class="flex-1 h-11 px-space-md rounded-xl bg-primary-container text-on-primary font-headline-sm text-label-md flex items-center justify-center gap-2 shadow-[0_8px_24px_-4px_rgba(16,185,129,0.3)] hover:opacity-95 transition-opacity" href="https://wa.me/" target="_blank"><span class="material-symbols-outlined text-[18px]">chat</span><span>WhatsApp চ্যাট</span></a><a class="h-11 px-space-md rounded-xl bg-secondary text-on-secondary font-headline-sm text-label-md flex items-center justify-center gap-1.5 shadow-[0_8px_24px_-4px_rgba(0,81,213,0.3)] hover:opacity-95 transition-opacity" href="tel:"><span class="material-symbols-outlined text-[18px]">phone_in_talk</span><span>কল করুন</span></a></div></aside><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-gutter-mobile"><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-sm text-label-sm">হোম</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="services-and-pricing" href="#"><span class="material-symbols-outlined text-[22px]">design_services</span><span class="font-label-sm text-label-sm">সার্ভিস ও রেট</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] transition-colors text-primary font-bold" data-path="portfolio-samples" href="#"><span class="material-symbols-outlined text-[22px]">auto_stories</span><span class="font-label-sm text-label-sm">স্যাম্পল</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#"><span class="material-symbols-outlined text-[22px]">mark_email_unread</span><span class="font-label-sm text-label-sm">যোগাযোগ</span></a></div></nav></body></html>

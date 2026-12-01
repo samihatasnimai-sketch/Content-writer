@@ -1,0 +1,530 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true && request.auth.token.email is string;
+    }
+
+    function normalizedEmailKey() {
+      return request.auth.token.email.lower().replace('[^a-z0-9]', '_');
+    }
+
+    function isPrimaryAdmin() {
+      return isVerifiedUser() && request.auth.token.email.lower() == 'samihatasnimai@gmail.com';
+    }
+
+    function isAdmin() {
+      return isPrimaryAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(normalizedEmailKey()))
+      );
+    }
+
+    function isStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptStr(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptBool(data, key) {
+      return !(key in data) || data[key] is bool;
+    }
+
+    // --- Validation Blueprints ---
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'writerName', 'writerTitle', 'kicker', 'availabilityText', 'ratingText',
+          'heroQuote', 'heroSubtext', 'portraitUrl', 'phoneRaw', 'phoneDisplay',
+          'whatsappBase', 'responseTime', 'turnaroundTime', 'activeHours',
+          'featuredCaseNiche', 'featuredCaseTitle', 'featuredCaseDesc',
+          'featuredCaseStat1Label', 'featuredCaseStat1Value',
+          'featuredCaseStat2Label', 'featuredCaseStat2Value', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'writerName', 'writerTitle', 'kicker', 'availabilityText', 'ratingText',
+          'heroQuote', 'heroSubtext', 'portraitUrl', 'phoneRaw', 'phoneDisplay',
+          'whatsappBase', 'responseTime', 'turnaroundTime', 'activeHours',
+          'yearsExp', 'projectsDelivered', 'repeatClientRate', 'topRatedLabel',
+          'metric1Value', 'metric1Label', 'metric2Value', 'metric2Label',
+          'metric3Value', 'metric3Label', 'metric4Value', 'metric4Label',
+          'featuredCaseNiche', 'featuredCaseTitle', 'featuredCaseDesc',
+          'featuredCaseStat1Label', 'featuredCaseStat1Value',
+          'featuredCaseStat2Label', 'featuredCaseStat2Value', 'updatedAt'
+        ])
+        && isStr(data.writerName, 1, 120)
+        && isStr(data.writerTitle, 1, 160)
+        && isStr(data.kicker, 1, 80)
+        && isStr(data.availabilityText, 1, 100)
+        && isStr(data.ratingText, 1, 60)
+        && isStr(data.heroQuote, 1, 400)
+        && isStr(data.heroSubtext, 1, 500)
+        && isStr(data.portraitUrl, 1, 600)
+        && isStr(data.phoneRaw, 5, 30)
+        && isStr(data.phoneDisplay, 5, 40)
+        && isStr(data.whatsappBase, 10, 120)
+        && isStr(data.responseTime, 1, 80)
+        && isStr(data.turnaroundTime, 1, 80)
+        && isStr(data.activeHours, 1, 80)
+        && isStr(data.featuredCaseNiche, 1, 60)
+        && isStr(data.featuredCaseTitle, 1, 240)
+        && isStr(data.featuredCaseDesc, 1, 500)
+        && isStr(data.featuredCaseStat1Label, 1, 60)
+        && isStr(data.featuredCaseStat1Value, 1, 60)
+        && isStr(data.featuredCaseStat2Label, 1, 60)
+        && isStr(data.featuredCaseStat2Value, 1, 60)
+        && isOptStr(data, 'yearsExp', 60)
+        && isOptStr(data, 'projectsDelivered', 60)
+        && isOptStr(data, 'repeatClientRate', 60)
+        && isOptStr(data, 'topRatedLabel', 60)
+        && isOptStr(data, 'metric1Value', 40)
+        && isOptStr(data, 'metric1Label', 80)
+        && isOptStr(data, 'metric2Value', 40)
+        && isOptStr(data, 'metric2Label', 80)
+        && isOptStr(data, 'metric3Value', 40)
+        && isOptStr(data, 'metric3Label', 80)
+        && isOptStr(data, 'metric4Value', 40)
+        && isOptStr(data, 'metric4Label', 80)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidFrontendBrandingAndToggles(data) {
+      return isStr(data.brandName, 1, 80)
+        && isStr(data.logoUrl, 1, 600)
+        && isStr(data.navHomeLabel, 1, 40)
+        && isStr(data.navServicesLabel, 1, 40)
+        && isStr(data.navSamplesLabel, 1, 40)
+        && isStr(data.navContactLabel, 1, 40)
+        && data.defaultCurrency in ['BDT', 'USD']
+        && isOptStr(data, 'footerText', 240)
+        && isOptStr(data, 'maintenanceNotice', 240)
+        && isOptStr(data, 'whatsappDefaultGreeting', 300)
+        && isOptBool(data, 'showCaseStudy')
+        && isOptBool(data, 'showMetrics')
+        && isOptBool(data, 'showHomeServices')
+        && isOptBool(data, 'showTestimonials')
+        && isOptBool(data, 'showHomeCta')
+        && isOptBool(data, 'showWhyChooseMe')
+        && isOptBool(data, 'showCustomDealBanner')
+        && isOptBool(data, 'showSamplesDossier')
+        && isOptBool(data, 'showProcessSteps')
+        && isOptBool(data, 'showFaq')
+        && isOptBool(data, 'showInquiryForm')
+        && isOptBool(data, 'showMobileQuickBar');
+    }
+
+    function isValidFrontendHomeAndServices(data) {
+      return isOptStr(data, 'metricsHeading', 100)
+        && isOptStr(data, 'metricsSubheading', 100)
+        && isOptStr(data, 'servicesHeading', 100)
+        && isOptStr(data, 'servicesSubheading', 160)
+        && isOptStr(data, 'servicesCtaLinkText', 60)
+        && isOptStr(data, 'testimonialsHeading', 100)
+        && isOptStr(data, 'testimonialsSubheading', 120)
+        && isOptStr(data, 'homeCtaTitle', 160)
+        && isOptStr(data, 'homeCtaDesc', 400)
+        && isOptStr(data, 'homeCtaPrimaryBtn', 60)
+        && isOptStr(data, 'homeCtaSecondaryBtn', 60)
+        && isOptStr(data, 'servicesTopBadge', 120)
+        && isOptStr(data, 'servicesTopTag', 60)
+        && isOptStr(data, 'servicesPageTitle', 140)
+        && isOptStr(data, 'servicesPageSubtitle', 400)
+        && isOptStr(data, 'whyHeading', 120)
+        && isOptStr(data, 'why1Icon', 50)
+        && isOptStr(data, 'why1Title', 120)
+        && isOptStr(data, 'why1Desc', 400)
+        && isOptStr(data, 'why2Icon', 50)
+        && isOptStr(data, 'why2Title', 120)
+        && isOptStr(data, 'why2Desc', 400)
+        && isOptStr(data, 'why3Icon', 50)
+        && isOptStr(data, 'why3Title', 120)
+        && isOptStr(data, 'why3Desc', 400)
+        && isOptStr(data, 'customDealKicker', 60)
+        && isOptStr(data, 'customDealTitle', 140)
+        && isOptStr(data, 'customDealDesc', 400)
+        && isOptStr(data, 'customDealWaBtn', 60)
+        && isOptStr(data, 'customDealCallBtn', 60);
+    }
+
+    function isValidFrontendSamplesAndContact(data) {
+      return isOptStr(data, 'samplesBadge', 100)
+        && isOptStr(data, 'samplesUpdateTag', 60)
+        && isOptStr(data, 'samplesPageTitle', 140)
+        && isOptStr(data, 'samplesPageSubtitle', 400)
+        && isOptStr(data, 'dossierKicker', 80)
+        && isOptStr(data, 'dossierTitle', 120)
+        && isOptStr(data, 'dossierTag', 40)
+        && isOptStr(data, 'dossierStat1Label', 60)
+        && isOptStr(data, 'dossierStat1Value', 40)
+        && isOptStr(data, 'dossierStat1Desc', 160)
+        && isOptStr(data, 'dossierStat2Label', 60)
+        && isOptStr(data, 'dossierStat2Value', 40)
+        && isOptStr(data, 'dossierStat2Desc', 160)
+        && isOptStr(data, 'dossierFooterLeft', 120)
+        && isOptStr(data, 'dossierFooterRight', 60)
+        && isOptStr(data, 'samplesCtaTitle', 140)
+        && isOptStr(data, 'samplesCtaDesc', 300)
+        && isOptStr(data, 'samplesCtaBtn', 100)
+        && isOptStr(data, 'samplesCtaReplyNote', 140)
+        && isOptStr(data, 'contactAvailBadge', 60)
+        && isOptStr(data, 'contactPageTitle', 140)
+        && isOptStr(data, 'contactPageSubtitle', 400)
+        && isOptStr(data, 'contactBioLine', 200)
+        && isOptStr(data, 'contactChannelsHeading', 100)
+        && isOptStr(data, 'contactChannelsBadge', 60)
+        && isOptStr(data, 'waCardTitle', 100)
+        && isOptStr(data, 'waCardSubtitle', 100)
+        && isOptStr(data, 'waCardDesc', 300)
+        && isOptStr(data, 'waCardBtn', 60)
+        && isOptStr(data, 'callCardTitle', 100)
+        && isOptStr(data, 'callCardDesc', 300)
+        && isOptStr(data, 'callCardBtn', 60)
+        && isOptStr(data, 'inquiryTitle', 100)
+        && isOptStr(data, 'inquirySubtitle', 300)
+        && isOptStr(data, 'inquiryBtnLabel', 60)
+        && isOptStr(data, 'processHeading', 100)
+        && isOptStr(data, 'step1Num', 16)
+        && isOptStr(data, 'step1Title', 60)
+        && isOptStr(data, 'step1Sub', 80)
+        && isOptStr(data, 'step2Num', 16)
+        && isOptStr(data, 'step2Title', 60)
+        && isOptStr(data, 'step2Sub', 80)
+        && isOptStr(data, 'step3Num', 16)
+        && isOptStr(data, 'step3Title', 60)
+        && isOptStr(data, 'step3Sub', 80)
+        && isOptStr(data, 'faqHeading', 100);
+    }
+
+    function isValidFrontendOptions(data) {
+      return data.keys().hasAll([
+          'brandName', 'logoUrl', 'navHomeLabel', 'navServicesLabel',
+          'navSamplesLabel', 'navContactLabel', 'defaultCurrency', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'brandName', 'logoUrl', 'navHomeLabel', 'navServicesLabel',
+          'navSamplesLabel', 'navContactLabel', 'footerText', 'maintenanceNotice',
+          'whatsappDefaultGreeting', 'defaultCurrency',
+          'showCaseStudy', 'showMetrics', 'showHomeServices', 'showTestimonials',
+          'showHomeCta', 'showWhyChooseMe', 'showCustomDealBanner',
+          'showSamplesDossier', 'showProcessSteps', 'showFaq',
+          'showInquiryForm', 'showMobileQuickBar',
+          'metricsHeading', 'metricsSubheading', 'servicesHeading', 'servicesSubheading',
+          'servicesCtaLinkText', 'testimonialsHeading', 'testimonialsSubheading',
+          'homeCtaTitle', 'homeCtaDesc', 'homeCtaPrimaryBtn', 'homeCtaSecondaryBtn',
+          'servicesTopBadge', 'servicesTopTag', 'servicesPageTitle', 'servicesPageSubtitle',
+          'whyHeading', 'why1Icon', 'why1Title', 'why1Desc',
+          'why2Icon', 'why2Title', 'why2Desc', 'why3Icon', 'why3Title', 'why3Desc',
+          'customDealKicker', 'customDealTitle', 'customDealDesc', 'customDealWaBtn', 'customDealCallBtn',
+          'samplesBadge', 'samplesUpdateTag', 'samplesPageTitle', 'samplesPageSubtitle',
+          'dossierKicker', 'dossierTitle', 'dossierTag',
+          'dossierStat1Label', 'dossierStat1Value', 'dossierStat1Desc',
+          'dossierStat2Label', 'dossierStat2Value', 'dossierStat2Desc',
+          'dossierFooterLeft', 'dossierFooterRight',
+          'samplesCtaTitle', 'samplesCtaDesc', 'samplesCtaBtn', 'samplesCtaReplyNote',
+          'contactAvailBadge', 'contactPageTitle', 'contactPageSubtitle', 'contactBioLine',
+          'contactChannelsHeading', 'contactChannelsBadge',
+          'waCardTitle', 'waCardSubtitle', 'waCardDesc', 'waCardBtn',
+          'callCardTitle', 'callCardDesc', 'callCardBtn',
+          'inquiryTitle', 'inquirySubtitle', 'inquiryBtnLabel',
+          'processHeading', 'step1Num', 'step1Title', 'step1Sub',
+          'step2Num', 'step2Title', 'step2Sub', 'step3Num', 'step3Title', 'step3Sub',
+          'faqHeading', 'updatedAt'
+        ])
+        && isValidFrontendBrandingAndToggles(data)
+        && isValidFrontendHomeAndServices(data)
+        && isValidFrontendSamplesAndContact(data)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidHomeService(data) {
+      return data.keys().hasAll([
+          'targetService', 'orderIndex', 'icon', 'colorTheme', 'title',
+          'subtitle', 'description', 'highlightTexts', 'isActive', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'targetService', 'orderIndex', 'icon', 'colorTheme', 'title',
+          'subtitle', 'badgeText', 'description', 'highlightTexts', 'isActive',
+          'createdAt', 'updatedAt'
+        ])
+        && data.targetService in ['seo', 'web-copy', 'social', 'technical', 'other']
+        && data.orderIndex is number
+        && data.orderIndex >= 0 && data.orderIndex <= 1000
+        && isStr(data.icon, 1, 50)
+        && data.colorTheme in ['primary', 'secondary', 'dark']
+        && isStr(data.title, 1, 120)
+        && isStr(data.subtitle, 1, 120)
+        && isOptStr(data, 'badgeText', 40)
+        && isStr(data.description, 1, 400)
+        && data.highlightTexts is list
+        && data.highlightTexts.size() <= 6
+        && (data.highlightTexts.size() == 0 || (data.highlightTexts[0] is string && data.highlightTexts[0].size() <= 80))
+        && data.isActive is bool
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidServicePackage(data) {
+      return data.keys().hasAll([
+          'serviceKey', 'orderIndex', 'icon', 'kicker', 'title', 'description',
+          'deliverables', 'ctaLabel', 'whatsappText', 'isActive', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'serviceKey', 'orderIndex', 'icon', 'kicker', 'title', 'description',
+          'deliverablesTitle', 'deliverables', 'featuredRibbon',
+          'standardLabel', 'standardSublabel', 'standardBdt', 'standardUsd', 'standardUnitLabel',
+          'bundleLabel', 'bundleSublabel', 'bundleBdt', 'bundleUsd', 'bundleUnitLabel', 'bundleBadgeText',
+          'isCustomQuote', 'customQuoteTitle', 'customQuoteSubtitle', 'customQuoteBadge',
+          'ctaLabel', 'whatsappText', 'isActive', 'createdAt', 'updatedAt'
+        ])
+        && data.serviceKey in ['seo', 'web-copy', 'social', 'technical', 'other']
+        && data.orderIndex is number
+        && data.orderIndex >= 0 && data.orderIndex <= 1000
+        && isStr(data.icon, 1, 50)
+        && isStr(data.kicker, 1, 80)
+        && isStr(data.title, 1, 160)
+        && isStr(data.description, 1, 600)
+        && isOptStr(data, 'deliverablesTitle', 120)
+        && data.deliverables is list
+        && data.deliverables.size() <= 12
+        && (data.deliverables.size() == 0 || (data.deliverables[0] is string && data.deliverables[0].size() <= 240))
+        && isOptStr(data, 'featuredRibbon', 60)
+        && isOptStr(data, 'standardLabel', 120)
+        && isOptStr(data, 'standardSublabel', 120)
+        && isOptStr(data, 'standardBdt', 40)
+        && isOptStr(data, 'standardUsd', 40)
+        && isOptStr(data, 'standardUnitLabel', 60)
+        && isOptStr(data, 'bundleLabel', 120)
+        && isOptStr(data, 'bundleSublabel', 120)
+        && isOptStr(data, 'bundleBdt', 40)
+        && isOptStr(data, 'bundleUsd', 40)
+        && isOptStr(data, 'bundleUnitLabel', 60)
+        && isOptStr(data, 'bundleBadgeText', 40)
+        && (!('isCustomQuote' in data) || data.isCustomQuote is bool)
+        && isOptStr(data, 'customQuoteTitle', 100)
+        && isOptStr(data, 'customQuoteSubtitle', 120)
+        && isOptStr(data, 'customQuoteBadge', 60)
+        && isStr(data.ctaLabel, 1, 80)
+        && isStr(data.whatsappText, 1, 300)
+        && data.isActive is bool
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidOrderBase(data) {
+      return data.keys().hasAll([
+          'clientName', 'clientContact', 'serviceKey', 'status', 'source', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'clientName', 'clientContact', 'serviceKey', 'packageTitle', 'tierLabel',
+          'quotedPrice', 'currency', 'projectDetails', 'status', 'source',
+          'adminNotes', 'createdAt', 'updatedAt'
+        ])
+        && isStr(data.clientName, 1, 120)
+        && isStr(data.clientContact, 3, 160)
+        && data.serviceKey in ['seo', 'web-copy', 'social', 'technical', 'other']
+        && isOptStr(data, 'packageTitle', 160)
+        && isOptStr(data, 'tierLabel', 120)
+        && isOptStr(data, 'quotedPrice', 60)
+        && (!('currency' in data) || data.currency in ['BDT', 'USD'])
+        && isOptStr(data, 'projectDetails', 2000)
+        && data.status in ['new', 'contacted', 'in_progress', 'completed', 'cancelled']
+        && data.source in ['contact_form', 'package_order', 'admin_manual']
+        && isOptStr(data, 'adminNotes', 2000)
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidPublicOrderCreate(data) {
+      return isValidOrderBase(data)
+        && data.status == 'new'
+        && data.source in ['contact_form', 'package_order']
+        && !('adminNotes' in data)
+        && data.createdAt == request.time;
+    }
+
+    function isValidPortfolioSample(data) {
+      return data.keys().hasAll([
+          'category', 'orderIndex', 'imageUrl', 'nicheLabel', 'title',
+          'description', 'resultLabel', 'resultSummary', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'category', 'orderIndex', 'imageUrl', 'nicheIcon', 'nicheLabel',
+          'cornerBadge', 'typeLabel', 'clientOrigin', 'title', 'description',
+          'resultLabel', 'resultSummary', 'excerptTitle', 'excerptBody',
+          'modalTitle', 'modalKicker', 'modalBody', 'modalFooterNote',
+          'createdAt', 'updatedAt'
+        ])
+        && data.category in ['seo', 'webcopy', 'social', 'casestudy']
+        && data.orderIndex is number
+        && data.orderIndex >= 0 && data.orderIndex <= 1000
+        && isStr(data.imageUrl, 1, 600)
+        && isOptStr(data, 'nicheIcon', 50)
+        && isStr(data.nicheLabel, 1, 80)
+        && isOptStr(data, 'cornerBadge', 60)
+        && isOptStr(data, 'typeLabel', 100)
+        && isOptStr(data, 'clientOrigin', 100)
+        && isStr(data.title, 1, 160)
+        && isStr(data.description, 1, 600)
+        && isStr(data.resultLabel, 1, 100)
+        && isStr(data.resultSummary, 1, 120)
+        && isOptStr(data, 'excerptTitle', 120)
+        && isOptStr(data, 'excerptBody', 1200)
+        && isOptStr(data, 'modalTitle', 160)
+        && isOptStr(data, 'modalKicker', 100)
+        && isOptStr(data, 'modalBody', 2000)
+        && isOptStr(data, 'modalFooterNote', 400)
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidTestimonial(data) {
+      return data.keys().hasAll(['name', 'role', 'quote', 'placement', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'name', 'role', 'quote', 'projectLabel', 'badgeText',
+          'avatarUrl', 'placement', 'createdAt', 'updatedAt'
+        ])
+        && isStr(data.name, 1, 100)
+        && isStr(data.role, 1, 120)
+        && isStr(data.quote, 1, 800)
+        && isOptStr(data, 'projectLabel', 120)
+        && isOptStr(data, 'badgeText', 60)
+        && isOptStr(data, 'avatarUrl', 600)
+        && data.placement in ['home', 'samples']
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidFaq(data) {
+      return data.keys().hasAll(['orderIndex', 'question', 'answer', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['orderIndex', 'question', 'answer', 'createdAt', 'updatedAt'])
+        && data.orderIndex is number
+        && data.orderIndex >= 0 && data.orderIndex <= 1000
+        && isStr(data.question, 1, 240)
+        && isStr(data.answer, 1, 1000)
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'addedBy', 'createdAt'])
+        && isStr(data.email, 3, 160)
+        && data.role in ['admin', 'editor']
+        && isStr(data.addedBy, 1, 160)
+        && data.createdAt == request.time;
+    }
+
+    // --- Collection Match Rules ---
+
+    // Connection test check path
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Global Site Settings & Frontend Options (public read, admin write)
+    match /siteSettings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(settingId) && (
+        (settingId == 'main' && isValidSiteSettings(incoming())) ||
+        (settingId == 'frontend' && isValidFrontendOptions(incoming()))
+      );
+      allow update: if isAdmin() && isValidId(settingId) && (
+        (settingId == 'main' && isValidSiteSettings(incoming())) ||
+        (settingId == 'frontend' && isValidFrontendOptions(incoming()))
+      );
+      allow delete: if false;
+    }
+
+    // Home Services Cards (public read, admin full CRUD)
+    match /homeServices/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(serviceId) && isValidHomeService(incoming()) && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(serviceId) && isValidHomeService(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(serviceId);
+    }
+
+    // Service Packages (public read, admin full CRUD)
+    match /servicePackages/{packageId} {
+      allow get: if isValidId(packageId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(packageId) && isValidServicePackage(incoming()) && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(packageId) && isValidServicePackage(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(packageId);
+    }
+
+    // Client Orders & Inquiries (PII isolated to Admins for read/update/delete; validated create for inquiries)
+    match /orders/{orderId} {
+      allow get: if isAdmin() && isValidId(orderId);
+      allow list: if isAdmin();
+      allow create: if isValidId(orderId) && (
+        isValidPublicOrderCreate(incoming()) ||
+        (isAdmin() && isValidOrderBase(incoming()) && incoming().createdAt == request.time)
+      );
+      allow update: if isAdmin() && isValidId(orderId) && isValidOrderBase(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    // Portfolio Samples (public read, admin full CRUD)
+    match /portfolioSamples/{sampleId} {
+      allow get: if isValidId(sampleId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(sampleId) && isValidPortfolioSample(incoming()) && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(sampleId) && isValidPortfolioSample(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(sampleId);
+    }
+
+    // Testimonials (public read, admin full CRUD)
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(testimonialId) && isValidTestimonial(incoming()) && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(testimonialId) && isValidTestimonial(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(testimonialId);
+    }
+
+    // FAQs (public read, admin full CRUD)
+    match /faqs/{faqId} {
+      allow get: if isValidId(faqId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(faqId) && isValidFaq(incoming()) && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(faqId) && isValidFaq(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(faqId);
+    }
+
+    // Admin Users (admin read, primary admin create/delete)
+    match /admins/{adminId} {
+      allow get: if isAdmin() && isValidId(adminId);
+      allow list: if isAdmin();
+      allow create: if isPrimaryAdmin() && isValidId(adminId) && isValidAdminUser(incoming());
+      allow update: if false;
+      allow delete: if isPrimaryAdmin() && isValidId(adminId);
+    }
+  }
+}
